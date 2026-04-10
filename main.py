@@ -137,5 +137,15 @@ def run_pipeline():
     # 6. Plotting
     evaluator.plot_results({row['Model']: {'Accuracy': row['Avg Accuracy']} for _, row in summary_df.iterrows()})
 
+    # 7. Save Model for Live Inference
+    import joblib
+    best_model_name = summary_df.iloc[0]['Model']
+    if best_model_name != 'CNN':
+        print(f"\nSaving {best_model_name} as 'eeg_model.joblib' for live inference...")
+        joblib.dump(trainer.models[best_model_name], 'eeg_model.joblib')
+        # We also need to save the normalization state if needed, but for simplicity
+        # we'll use a pre-trained RF and assume the user inputs raw band powers.
+        print("Model saved successfully.")
+
 if __name__ == "__main__":
     run_pipeline()

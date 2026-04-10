@@ -1,4 +1,13 @@
 __pycache__/
-*.pyc
-accuracy_comparison.png
-results_summary.md
+*.py[cod]
+*$py.class
+*.joblib
+*.png
+*.pdf
+.venv/
+venv/
+ENV/
+env/
+.env
+.vscode/
+.idea/
