@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+accuracy_comparison.png
+results_summary.md
